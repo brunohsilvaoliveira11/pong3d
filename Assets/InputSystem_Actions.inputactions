@@ -244,10 +244,10 @@
                 {
                     "name": "up",
                     "id": "52eac9d9-e450-4888-856f-3bdd843ae70c",
-                    "path": "",
+                    "path": "<Keyboard>/upArrow",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
@@ -255,7 +255,7 @@
                 {
                     "name": "down",
                     "id": "d80d80e7-8eb0-4c3b-9cb7-a8e05bdc0a22",
-                    "path": "",
+                    "path": "<Keyboard>/downArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
