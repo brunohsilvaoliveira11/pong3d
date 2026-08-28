@@ -7,6 +7,8 @@ TagManager:
   - Gols
   - Bola
   - Wall
+  - PlayerRight
+  - PlayerLeft
   layers:
   - Default
   - TransparentFX

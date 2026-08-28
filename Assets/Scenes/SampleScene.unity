@@ -291,9 +291,10 @@ GameObject:
   - component: {fileID: 197011631}
   - component: {fileID: 197011630}
   - component: {fileID: 197011634}
+  - component: {fileID: 197011635}
   m_Layer: 0
   m_Name: CubePlayerL
-  m_TagString: Player
+  m_TagString: PlayerLeft
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -385,11 +386,11 @@ Transform:
   m_GameObject: {fileID: 197011629}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -83.8769, y: 9.9565, z: 80}
+  m_LocalPosition: {x: -83.8769, y: -11.9435005, z: 80}
   m_LocalScale: {x: 5, y: 25, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 288393230}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &197011634
 Rigidbody:
@@ -418,56 +419,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 90
   m_CollisionDetection: 1
---- !u!1 &288393228
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 288393230}
-  - component: {fileID: 288393229}
-  m_Layer: 0
-  m_Name: Players
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &288393229
+--- !u!114 &197011635
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 288393228}
+  m_GameObject: {fileID: 197011629}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f0136c000877f24198d576286422e5e, type: 3}
+  m_Script: {fileID: 11500000, guid: 77e762153efae9b41ba8a0544af4a65c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Players
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerControllerLeft
   moveSpeed: 70
-  players:
-  - {fileID: 197011629}
-  - {fileID: 587258799}
---- !u!4 &288393230
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 288393228}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -21.9, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 197011633}
-  - {fileID: 587258803}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  minY: -55
+  maxY: 32
 --- !u!1 &325187999
 GameObject:
   m_ObjectHideFlags: 0
@@ -1025,9 +991,10 @@ GameObject:
   - component: {fileID: 587258801}
   - component: {fileID: 587258800}
   - component: {fileID: 587258804}
+  - component: {fileID: 587258805}
   m_Layer: 0
   m_Name: CubePlayerR
-  m_TagString: Player
+  m_TagString: PlayerRight
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1119,11 +1086,11 @@ Transform:
   m_GameObject: {fileID: 587258799}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 84.1231, y: 9.9565, z: 80}
+  m_LocalPosition: {x: 84.1231, y: -11.9435005, z: 80}
   m_LocalScale: {x: 5, y: 25, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 288393230}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &587258804
 Rigidbody:
@@ -1152,6 +1119,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 90
   m_CollisionDetection: 1
+--- !u!114 &587258805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 587258799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dd5422b10cc95f4aa1b115e56a121bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerControllerRight
+  moveSpeed: 70
+  minY: -55
+  maxY: 32
 --- !u!1 &826682454
 GameObject:
   m_ObjectHideFlags: 0
@@ -1846,7 +1828,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 72
+  m_Constraints: 0
   m_CollisionDetection: 2
 --- !u!114 &1058573769
 MonoBehaviour:
@@ -2593,7 +2575,8 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 52364459}
   - {fileID: 2053228879}
-  - {fileID: 288393230}
+  - {fileID: 197011633}
+  - {fileID: 587258803}
   - {fileID: 1058573767}
   - {fileID: 325188003}
   - {fileID: 975470183}
