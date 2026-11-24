@@ -46,4 +46,9 @@ public class PlayerControllerRight: MonoBehaviour
             return Vector3.zero;
         }
     }
+    public void PlayerStop()
+    {
+        rb.MovePosition(new Vector3(0, 0, 0));
+        this.enabled = false;
+    }
 }
