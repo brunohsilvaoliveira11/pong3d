@@ -42,15 +42,16 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(Rigidbody))]
 public class Ball : MonoBehaviour
 {
+    private UnityEngine.SceneManagement.Scene cena;
+    public string cenaName = "MainScene";
     private Rigidbody rb;
-
     [SerializeField] private float moveSpeed = 10f;
     [SerializeField] private float maxSpeed = 150f;
     [SerializeField] private float maxMultiplier = 7.5f;
     [SerializeField] private float minMultiplier = 1.75f;
     private int contadorCollision = 0;
-    private UnityEngine.SceneManagement.Scene cena;
-    public string cenaName = "MainScene";
+    [SerializeField] private float ballRepelForce = 12f;
+    [SerializeField] private float ballRepelExtraSpeed = 5f;
 
     private void Awake()
     {
@@ -114,6 +115,17 @@ public class Ball : MonoBehaviour
         if (cena.name != cenaName)
             return;
 
+        if (collision.gameObject.CompareTag("Bola"))
+        {
+            Ball otherBall = collision.gameObject.GetComponent<Ball>();
+
+            if (otherBall != null)
+            {
+                RepelFromBall(collision, otherBall);
+                return;
+            }
+        }
+
         if (!collision.gameObject.CompareTag("Wall"))
             return;
 
@@ -132,5 +144,28 @@ public class Ball : MonoBehaviour
 
         contadorCollision = 0;
         gerador.GerarBola();
+    }
+
+    private void RepelFromBall(Collision collision, Ball otherBall)
+    {
+        Rigidbody otherRb = otherBall.GetComponent<Rigidbody>();
+
+        if (otherRb == null)
+            return;
+
+        // Direção desta bola para longe da outra
+        Vector3 direction = (rb.position - otherRb.position).normalized;
+        direction.z = 0f;
+
+        if (direction == Vector3.zero)
+            direction = Vector3.right;
+
+        // Aumenta a velocidade atual antes do impulso
+        rb.linearVelocity += direction * ballRepelExtraSpeed;
+        otherRb.linearVelocity -= direction * ballRepelExtraSpeed;
+
+        // Aplica o impulso extra de repulsão
+        rb.AddForce(direction * ballRepelForce, ForceMode.Impulse);
+        otherRb.AddForce(-direction * ballRepelForce, ForceMode.Impulse);
     }
 }

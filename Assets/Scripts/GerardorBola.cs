@@ -17,7 +17,7 @@ public class GerardorBola : MonoBehaviour
     public void GerarBola()
     {
         contadorBolas++;
-        if(contadorBolas < 10)
+        if(contadorBolas < 6)
         {
             Instantiate(bolaPrefab, transform.position, transform.rotation);
         }
