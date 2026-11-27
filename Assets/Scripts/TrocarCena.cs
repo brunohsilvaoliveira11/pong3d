@@ -25,12 +25,15 @@ public class TrocarCena : MonoBehaviour
             else if (cena == 666)
             {
                 geradorBola.HellMode();
+                RecomecarJogo.hellMode = true;
                 SceneManager.LoadScene(cenaPlay);
                 return;
             }
         }
         if(SceneManager.GetActiveScene().name == cenaPlay)
         {
+            RecomecarJogo.hellMode = false;
+            geradorBola.TimerReset();
             SceneManager.LoadScene(cenaMain);
             return;
         }
@@ -39,4 +42,9 @@ public class TrocarCena : MonoBehaviour
     {
         SceneManager.LoadScene(cenaPlay);
     }
+}
+
+public static class RecomecarJogo
+{
+    public static bool hellMode = false;
 }

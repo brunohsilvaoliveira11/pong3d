@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using TMPro;
 using UnityEngine;
@@ -5,7 +6,6 @@ using UnityEngine;
 public class GerardorBola : MonoBehaviour
 {
     [SerializeField] private GameObject bolaPrefab;
-    public float timeRemaining = 10f;
     private int contadorBolas = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -16,26 +16,31 @@ public class GerardorBola : MonoBehaviour
         {
             Instantiate(bolaPrefab, transform.position, transform.rotation);
         }
+        TrocarCena trocarCena = FindAnyObjectByType<TrocarCena>();
+        if (trocarCena != null && RecomecarJogo.hellMode)
+        {
+            HellMode();
+        }
     }
 
     void Update()
     {
         if (!TimerRunning.timerIsRunning) return;
 
-        if (timeRemaining >= 0)
+        if (TimerRunning.timeRemaining >= 0)
         {
-            timeRemaining -= Time.deltaTime;
-            Debug.Log("Time Remaining: " + timeRemaining);
+            TimerRunning.timeRemaining -= Time.deltaTime;
+            Debug.Log("Time Remaining: " + TimerRunning.timeRemaining);
         }
-        else if (timeRemaining <= 0 && contadorBolas < 5)
+        else if (TimerRunning.timeRemaining <= 0 && contadorBolas < 5)
         {
             Instantiate(bolaPrefab, transform.position, transform.rotation);
             contadorBolas++;
-            timeRemaining = 10f;
+            TimerRunning.timeRemaining = 10f;
         }
         else
         {
-            timeRemaining = 0;
+            TimerRunning.timeRemaining = 0;
             TimerRunning.timerIsRunning = false;
         }
     }
@@ -52,8 +57,15 @@ public class GerardorBola : MonoBehaviour
         TimerRunning.timerIsRunning = true;
         Debug.Log("Hell Mode Activated");
     }
+
+    internal void TimerReset()
+    {
+        TimerRunning.timeRemaining = 10f;
+        TimerRunning.timerIsRunning = false;
+    }
 }
 public static class TimerRunning
 {
     public static bool timerIsRunning = false;
+    public static float timeRemaining = 10f;
 }

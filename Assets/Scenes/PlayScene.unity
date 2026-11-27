@@ -358,6 +358,13 @@ MonoBehaviour:
   - {fileID: 1097002513}
   textoGanhador: {fileID: 2104222664}
   painelGanhador: {fileID: 1043608490}
+  objetosParaDesabilitar:
+  - {fileID: 325187999}
+  - {fileID: 975470179}
+  - {fileID: 1587137607}
+  - {fileID: 938662182}
+  - {fileID: 2061909631}
+  - {fileID: 354826247}
 --- !u!1 &143594625
 GameObject:
   m_ObjectHideFlags: 0
@@ -2503,6 +2510,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1058573767}
   - component: {fileID: 1058573768}
+  - component: {fileID: 1058573769}
   m_Layer: 0
   m_Name: Sphere
   m_TagString: Untagged
@@ -2538,8 +2546,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GerardorBola
   bolaPrefab: {fileID: 4815682559241366940, guid: 3e31da9e66beaa44089c93ddb12adaca, type: 3}
-  timeRemaining: 60
-  timerIsRunning: 0
+--- !u!114 &1058573769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058573763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d140721f544924388a8e264d971146, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Desabilita
 --- !u!1 &1097002512
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,6 +10,7 @@ public class Placar : MonoBehaviour
     public GameObject painelGanhador;
     private int scoreLeft = 0;
     private int scoreRight = 0;
+    public GameObject[] objetosParaDesabilitar;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -54,18 +55,15 @@ public class Placar : MonoBehaviour
     }
     private void GameStop()
     {
-        Ball ball = FindAnyObjectByType<Ball>();
-        if (playerControllerLeft != null)
+        for(int i = 0; i < objetosParaDesabilitar.Length; i++)
         {
-            playerControllerLeft.GetComponent<PlayerControllerLeft>().PlayerStop();
+            objetosParaDesabilitar[i].SetActive(false);
         }
-        if (playerControllerRight != null)
+        GerardorBola geradorBola = FindAnyObjectByType<GerardorBola>();
+        if (geradorBola != null)
         {
-            playerControllerRight.GetComponent<PlayerControllerRight>().PlayerStop();
-        }
-        if (ball != null)
-        {
-            ball.DestruirBola();
+            geradorBola.TimerReset(); // Reset the timer when the game stops
+            geradorBola.enabled = false;
         }
     }
 }

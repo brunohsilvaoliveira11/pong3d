@@ -57,7 +57,7 @@ public class Ball : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         cena = SceneManager.GetActiveScene();
-        if(cena.name == cenaName)
+        if (cena.name == cenaName)
         {
             rb.maxLinearVelocity = maxSpeed * maxMultiplier;
         }
@@ -86,7 +86,7 @@ public class Ball : MonoBehaviour
             Mathf.Sin(angle) * signY,
             0f
         );
-        if(cena.name == cenaName)
+        if (cena.name == cenaName)
         {
             rb.linearVelocity = direction * moveSpeed * 7.5f * maxMultiplier;
         }
@@ -94,7 +94,7 @@ public class Ball : MonoBehaviour
         {
             rb.linearVelocity = direction * moveSpeed * 7.5f * minMultiplier;
         }
-        
+
     }
 
     public void PlayerStop()
@@ -115,13 +115,20 @@ public class Ball : MonoBehaviour
         if (cena.name != cenaName)
             return;
 
-        if (collision.gameObject.CompareTag("Bola"))
+        if (collision.gameObject.CompareTag("Bola") || collision.gameObject.CompareTag("Player"))
         {
             Ball otherBall = collision.gameObject.GetComponent<Ball>();
+            GameObject player = collision.gameObject.CompareTag("Player") ? collision.gameObject : null;
 
             if (otherBall != null)
             {
                 RepelFromBall(collision, otherBall);
+                return;
+            }
+            else if (player != null)
+            {
+                // Se colidir com um jogador, apenas aumenta a velocidade da bola.
+                rb.linearVelocity *= 1.05f; // Aumenta a velocidade em 10%
                 return;
             }
         }
