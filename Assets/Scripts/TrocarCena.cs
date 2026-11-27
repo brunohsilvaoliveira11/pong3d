@@ -5,18 +5,29 @@ public class TrocarCena : MonoBehaviour
 {
     private string cenaMain = "MainScene";
     private string cenaPlay = "PlayScene";
+    private GerardorBola geradorBola;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Scene scene = SceneManager.GetActiveScene();
+        geradorBola = FindAnyObjectByType<GerardorBola>();
     }
 
-    public void TrocadorCenas()
+    public void TrocadorCenas(int cena)
     {
         if(SceneManager.GetActiveScene().name == cenaMain)
         {
-            SceneManager.LoadScene(cenaPlay);
-            return;
+            if(cena == 1)
+            {
+                SceneManager.LoadScene(cenaPlay);
+                return;
+            }
+            else if (cena == 666)
+            {
+                geradorBola.HellMode();
+                SceneManager.LoadScene(cenaPlay);
+                return;
+            }
         }
         if(SceneManager.GetActiveScene().name == cenaPlay)
         {
