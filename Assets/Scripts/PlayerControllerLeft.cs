@@ -3,15 +3,22 @@ using UnityEngine;
 
 public class PlayerControllerLeft : MonoBehaviour
 {
-    public float moveSpeed = 70f;
-    public float minY = -55f;
-    public float maxY = 32f;
+    public Transform bola;
+    public Ball ballScript;
+    [SerializeField] private float moveSpeed = 70f;
+    [SerializeField] private float minY = -55f;
+    [SerializeField] private float maxY = 32f;
     private Vector3 moveInput;
     private Rigidbody rb;
+    private bool playerAIEnabled = PongPlayerAI.isAIEnabled;
+    private bool playerAILeftEnabled = PongPlayerAI.AILeftEnabled;
+    public float zonaMorta = 0.2f;
+    public float distanciaReacaoX = -2f;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        bola = ballScript.transform;
     }
 
     private void FixedUpdate()
@@ -20,15 +27,46 @@ public class PlayerControllerLeft : MonoBehaviour
 
         moveInput = PlayerMoviment();
 
-        float nextY = rb.position.y + moveInput.y * moveSpeed * Time.fixedDeltaTime;
-
-        if (nextY < minY || nextY > maxY)
+        moveInput = PlayerMoviment();
+        if (playerAIEnabled && playerAILeftEnabled)
         {
-            moveInput = Vector3.zero;
-            return;
-        }
+            if (bola == null) return;
 
-        rb.MovePosition(rb.position + moveInput * moveSpeed * Time.fixedDeltaTime);
+            // Só se move se a bola estiver vindo na direção da IA (assumindo IA na esquerda)
+            if (bola.position.x < distanciaReacaoX)
+            {
+                float diferencaY = bola.position.y - transform.position.y;
+
+                // Só move se a diferença for maior que a zona morta
+                if (Mathf.Abs(diferencaY) > zonaMorta)
+                {
+                    float direcao = Mathf.Sign(diferencaY);
+                    rb.linearVelocity = new Vector2(0, direcao * moveSpeed); // Use rb.velocity se estiver na Unity 2022 ou anterior
+                }
+                else
+                {
+                    rb.linearVelocity = Vector2.zero;
+                }
+            }
+            else
+            {
+                // Opcional: volta devagar para o centro quando a bola está longe
+                rb.linearVelocity = Vector2.zero;
+            }
+        }
+        if (!playerAILeftEnabled)
+        {
+
+            float nextY = rb.position.y + moveInput.y * moveSpeed * Time.fixedDeltaTime;
+
+            if (nextY < minY || nextY > maxY)
+            {
+                moveInput = Vector3.zero;
+                return;
+            }
+
+            rb.MovePosition(rb.position + moveInput * moveSpeed * Time.fixedDeltaTime);
+        }
     }
 
     private Vector3 PlayerMoviment()
@@ -49,7 +87,6 @@ public class PlayerControllerLeft : MonoBehaviour
 
     public void PlayerStop()
     {
-        rb.MovePosition(new Vector3(0, 0, 0));
         this.enabled = false;
     }
 }

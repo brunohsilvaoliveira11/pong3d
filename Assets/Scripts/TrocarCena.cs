@@ -22,6 +22,27 @@ public class TrocarCena : MonoBehaviour
                 SceneManager.LoadScene(cenaPlay);
                 return;
             }
+            if(cena == 10 || cena == 11 || cena == 30)
+            {
+                if (cena == 10)
+                {
+                    PongPlayerAI.AIRightEnabled = true;
+                    PongPlayerAI.AILeftEnabled = false;
+                }
+                else if (cena == 11)
+                {
+                    PongPlayerAI.AILeftEnabled = true;
+                    PongPlayerAI.AIRightEnabled = false;
+                }
+                else if (cena == 30)
+                {
+                    PongPlayerAI.AILeftEnabled = true;
+                    PongPlayerAI.AIRightEnabled = true;
+                }
+                PongPlayerAI.isAIEnabled = true;
+                SceneManager.LoadScene(cenaPlay);
+                return;
+            }
             else if (cena == 666)
             {
                 geradorBola.HellMode();
@@ -33,6 +54,9 @@ public class TrocarCena : MonoBehaviour
         if(SceneManager.GetActiveScene().name == cenaPlay)
         {
             RecomecarJogo.hellMode = false;
+            PongPlayerAI.isAIEnabled = false;
+            PongPlayerAI.AILeftEnabled = false;
+            PongPlayerAI.AIRightEnabled = false;
             geradorBola.TimerReset();
             SceneManager.LoadScene(cenaMain);
             return;
@@ -47,4 +71,10 @@ public class TrocarCena : MonoBehaviour
 public static class RecomecarJogo
 {
     public static bool hellMode = false;
+}
+public static class PongPlayerAI
+{
+    public static bool isAIEnabled = false;
+    public static bool AILeftEnabled = false;
+    public static bool AIRightEnabled = false;
 }
